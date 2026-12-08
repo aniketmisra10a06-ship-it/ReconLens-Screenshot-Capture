@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconlens"
+version = "0.1.0"
+description = "ReconLens: Selenium-driven screenshot recon - fingerprints technologies, flags login pages and admin panels, dedupes with OpenCV, and builds an HTML gallery."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["recon", "selenium", "screenshot", "opencv", "pentest", "attack-surface"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+]
+dependencies = ["selenium>=4.15", "requests>=2.31", "opencv-python-headless>=4.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+reconlens = "reconlens.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/YOUR-USERNAME/reconlens"
+Issues = "https://github.com/YOUR-USERNAME/reconlens/issues"
+
+[tool.setuptools.packages.find]
+include = ["reconlens*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"reconlens/gallery.py" = ["E501"]

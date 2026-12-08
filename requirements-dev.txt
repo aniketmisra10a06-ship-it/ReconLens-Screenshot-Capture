@@ -1,0 +1,10 @@
+-r requirements.txt
+pytest>=7
+ruff>=0.4
+
+# Not a runtime dependency of reconlens itself (Selenium Manager resolves a matching chromedriver on
+# its own in a normal environment) - but the test suite drives a real headless Chrome, and in a
+# sandboxed/offline CI environment Selenium Manager's download endpoint may be unreachable. This ships
+# an exact-version-pinned chromedriver binary from PyPI instead. Match the version to your installed
+# Chrome (`google-chrome --version`); see docs/TROUBLESHOOTING.md.
+chromedriver-py==158.0.8127.88

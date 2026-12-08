@@ -1,0 +1,93 @@
+<svg width="1200" height="520" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="520" fill="#0b1220"/>
+  <text x="600" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#dbe7ff">Capture pipeline</text>
+
+  <!-- 1. target list -->
+  <g transform="translate(40,120)">
+    <rect width="190" height="110" rx="10" fill="#111a2c" stroke="#22304a" stroke-width="2"/>
+    <text x="95" y="30" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="700" fill="#dbe7ff">targets.txt</text>
+    <text x="95" y="52" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#8aa0c4">host-a.example</text>
+    <text x="95" y="68" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#8aa0c4">10.0.4.12:8443</text>
+    <text x="95" y="84" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#8aa0c4">...hundreds more</text>
+  </g>
+
+  <!-- 2. worker pool -->
+  <g transform="translate(290,90)">
+    <rect width="230" height="170" rx="10" fill="#111a2c" stroke="#22304a" stroke-width="2"/>
+    <text x="115" y="26" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="700" fill="#dbe7ff">thread pool (runner.py)</text>
+    <g font-family="Consolas, monospace" font-size="11" fill="#60a5fa">
+      <rect x="18" y="40" width="194" height="34" rx="6" fill="#16213a"/>
+      <text x="115" y="61" text-anchor="middle">worker 1 · 1 Chrome driver</text>
+      <rect x="18" y="80" width="194" height="34" rx="6" fill="#16213a"/>
+      <text x="115" y="101" text-anchor="middle">worker 2 · 1 Chrome driver</text>
+      <rect x="18" y="120" width="194" height="34" rx="6" fill="#16213a"/>
+      <text x="115" y="141" text-anchor="middle">worker N · reused per URL</text>
+    </g>
+  </g>
+
+  <!-- 3. dual fetch -->
+  <g transform="translate(580,70)">
+    <rect width="260" height="210" rx="10" fill="#111a2c" stroke="#22304a" stroke-width="2"/>
+    <text x="130" y="26" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="700" fill="#dbe7ff">capture.py (per URL)</text>
+    <rect x="18" y="42" width="224" height="66" rx="8" fill="#12263a" stroke="#2dd4bf"/>
+    <text x="130" y="64" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#2dd4bf">requests probe</text>
+    <text x="130" y="82" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#8aa0c4">true status, headers, cookies</text>
+    <text x="130" y="97" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#8aa0c4">(what browsers hide from JS)</text>
+    <rect x="18" y="118" width="224" height="78" rx="8" fill="#2a2113" stroke="#fbbf24"/>
+    <text x="130" y="140" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#fbbf24">Selenium render</text>
+    <text x="130" y="158" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#8aa0c4">real headless Chrome</text>
+    <text x="130" y="173" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#8aa0c4">title, rendered HTML, screenshot</text>
+    <text x="130" y="188" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#8aa0c4">(handles JS redirects/SPAs)</text>
+  </g>
+
+  <!-- 4. fingerprint + classify -->
+  <g transform="translate(900,70)">
+    <rect width="260" height="210" rx="10" fill="#111a2c" stroke="#22304a" stroke-width="2"/>
+    <text x="130" y="26" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="700" fill="#dbe7ff">fingerprint.py + classify.py</text>
+    <rect x="18" y="42" width="224" height="50" rx="8" fill="#16213a"/>
+    <text x="130" y="64" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#dbe7ff">~35 technology signatures</text>
+    <text x="130" y="80" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#8aa0c4">headers · HTML · cookies</text>
+    <rect x="18" y="98" width="224" height="50" rx="8" fill="#241a33"/>
+    <text x="130" y="120" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#a78bfa">login / admin-panel / dir-listing</text>
+    <text x="130" y="136" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#8aa0c4">explainable heuristics</text>
+    <rect x="18" y="154" width="224" height="42" rx="8" fill="#2a1620"/>
+    <text x="130" y="180" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#fb7185">risk_score + risk_reasons</text>
+  </g>
+
+  <!-- 5. dedupe -->
+  <g transform="translate(900,320)">
+    <rect width="260" height="110" rx="10" fill="#111a2c" stroke="#22304a" stroke-width="2"/>
+    <text x="130" y="28" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="700" fill="#dbe7ff">dedupe.py</text>
+    <text x="130" y="50" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#8aa0c4">OpenCV dHash on each screenshot</text>
+    <text x="130" y="68" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#8aa0c4">Hamming distance + union-find</text>
+    <text x="130" y="88" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#2dd4bf">groups near-identical pages</text>
+  </g>
+
+  <!-- 6. gallery -->
+  <g transform="translate(580,320)">
+    <rect width="260" height="110" rx="10" fill="#111a2c" stroke="#22304a" stroke-width="2"/>
+    <text x="130" y="28" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="700" fill="#dbe7ff">gallery.py</text>
+    <text x="130" y="50" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#8aa0c4">results.json -&gt; gallery.html</text>
+    <text x="130" y="68" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#8aa0c4">sorted by risk, filterable</text>
+    <text x="130" y="88" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#fbbf24">one self-contained file</text>
+  </g>
+
+  <!-- arrows -->
+  <path d="M230 175 H290" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M520 175 H580" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M840 175 H900" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1030 280 V320" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M900 375 H840" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="600" y="480" text-anchor="middle" font-family="Segoe UI" font-size="13" fill="#8aa0c4">
+    Raw HTML is used inline for fingerprinting/classification and then discarded - only derived fields
+  </text>
+  <text x="600" y="500" text-anchor="middle" font-family="Segoe UI" font-size="13" fill="#8aa0c4">
+    (technologies, flags, risk score) are kept, so results.json stays small at hundreds-of-targets scale.
+  </text>
+</svg>

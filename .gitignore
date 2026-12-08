@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ReconLens runtime state and output - never commit scan results or acknowledgement state
+.reconlens/
+reconlens-output/
+reconlens-demo-output/
+demo-output/
+recon-output/
+results.json
+gallery.html
+screenshots/
+
+# Rendered-diagram scratch files
+docs/diagrams/*.render.html
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
